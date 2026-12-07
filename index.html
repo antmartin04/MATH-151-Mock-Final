@@ -3,25 +3,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MATH 151 Final Review</title>
 <style>
-:root{--bg:#fff;--fg:#1c1c1e;--card:#f4f5f7;--bd:#d0d4da;--ok:#1e7a3c;--okb:#e2f5e8;--no:#b3261e;--nob:#fbe6e4;--ac:#3b5bdb}
-@media(prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#ececf0;--card:#202227;--bd:#3a3d45;--ok:#6fd48e;--okb:#16301f;--no:#ff8a80;--nob:#3a1b19;--ac:#8fa4ff}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:16px}
-header{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;z-index:2}
-h1{font-size:18px;margin:0}
+:root{--bg:#f3f4fb;--fg:#1d1f2b;--mut:#6b7087;--card:#fff;--bd:#dfe2ee;--ok:#16783a;--okb:#e3f6ea;--no:#b3261e;--nob:#fde9e7;--ac:#4c5fd5;--acb:#eceefc;--sh:0 4px 18px rgba(40,50,120,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#14151c;--fg:#ececf3;--mut:#9a9eb5;--card:#1d1f2a;--bd:#33364a;--ok:#6fd48e;--okb:#16301f;--no:#ff8a80;--nob:#3a1b19;--ac:#8fa0ff;--acb:#262a4a;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
-.reset{background:none;border:1px solid var(--bd);border-radius:8px;padding:4px 10px}
-.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
-.q h2{font-size:16px;margin:0 0 10px}
-.o{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin:6px 0}
-.o:hover:not(:disabled){border-color:var(--ac)}
+.app{max-width:1020px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{order:2}}
+h1{font-size:20px;margin:0 0 10px}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#7a8cff);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;box-shadow:var(--sh);min-height:340px}
+.chip{display:inline-block;background:var(--acb);color:var(--ac);font-weight:700;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.card h2{font-size:21px;margin:0 0 18px;font-weight:600;line-height:1.4}
+.o{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:11px 14px;margin:9px 0;font-size:17px;transition:.15s}
+.o b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acb);color:var(--ac);display:grid;place-items:center;font-size:13px}
+.o:hover:not(:disabled){border-color:var(--ac);transform:translateX(3px)}
 .o.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:600}
+.o.ok b{background:var(--ok);color:#fff}
 .o.no{background:var(--nob);border-color:var(--no);color:var(--no)}
-.o:disabled{cursor:default;color:inherit}.o.ok:disabled{color:var(--ok)}.o.no:disabled{color:var(--no)}
-.ex{display:none;margin-top:8px;font-size:15px}
-</style></head><body><main>
-<header><h1>MATH 151 Final Review</h1><div><span id="s">0 / 0</span> of <span id="t"></span> <button class="reset" onclick="location.reload()">Reset</button></div></header>
-<div id="qs"></div></main>
+.o.no b{background:var(--no);color:#fff}
+.o:disabled{cursor:default}
+.ex{margin-top:16px;padding:13px 16px;border-radius:12px;font-size:15.5px;background:var(--acb);border-left:4px solid var(--ac)}
+.ex.g{border-color:var(--ok);background:var(--okb)}.ex.r{border-color:var(--no);background:var(--nob)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--mut);font-size:14px}
+.nav button,.rs{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 16px}
+.nav .pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.nav button:disabled{opacity:.4;cursor:default}
+aside{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:var(--sh);position:sticky;top:16px}
+aside h3{margin:0 0 10px;font-size:15px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;text-align:center}
+.st div{background:var(--bg);border-radius:10px;padding:6px 0;font-size:12px;color:var(--mut)}
+.st b{display:block;font-size:18px;color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid button{border:1.5px solid var(--bd);background:var(--bg);border-radius:8px;padding:6px 0;font-size:13px;font-weight:600}
+.grid .ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.grid .no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.grid .cur{outline:2.5px solid var(--ac);outline-offset:1px}
+.fin{margin-top:12px;padding:10px;border-radius:10px;background:var(--acb);font-size:14px;text-align:center}
+.rs{width:100%;margin-top:12px;font-size:14px}
+</style></head><body>
+<div class="app"><section>
+<h1>MATH 151 Final Review</h1>
+<div class="bar"><i id="bar"></i></div>
+<div class="card" id="card"></div>
+<div class="nav"><button id="prev">&larr; Previous</button><span id="pos"></span><button id="next" class="pri">Next &rarr;</button></div>
+</section>
+<aside><h3>Question bank</h3>
+<div class="st"><div><b id="sd">0</b>answered</div><div><b id="sr">0</b>correct</div><div><b id="sp">&ndash;</b>accuracy</div></div>
+<div class="grid" id="grid"></div><div id="fin"></div>
+<button class="rs" onclick="location.reload()">Reset quiz</button></aside></div>
 <script>
 // [question, correct, [4 wrong], explanation]
 const Q=[
@@ -72,26 +103,37 @@ const Q=[
 ["43. x=1−t³, y=t²−3t+1. Tangent line at (−7, −1).","y = −x/12 − 19/12",["y = −x/2 − 19/12","y = −12x − 85","y = x/12 − 19/12","y = −x/12 + 19/12"],"x=−7 → t=2. dy/dx = (2t−3)/(−3t²) = −1/12. Then y+1 = −(1/12)(x+7)."],
 ["44. x=t³−3t², y=t³−3t. Where is the tangent vertical / horizontal?","Vertical: (0,0), (−4,2); horizontal: (−2,−2), (−4,2)",["Vertical: (−2,−2), (−4,2); horizontal: (0,0), (−4,2)","Vertical: (0,0), (−4,2); horizontal: (−2,2), (−4,2)","Vertical: (0,0) only; horizontal: (−2,−2) only","Vertical: (0,0), (−2,−2); horizontal: (−4,2) only"],"dx/dt = 3t(t−2)=0 at t=0,2 → (0,0), (−4,2). dy/dt = 3(t−1)(t+1)=0 at t=±1 → (−2,−2), (−4,2)."]
 ];
+const N=Q.length;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let right=0,done=0;
-const box=document.getElementById('qs');
-document.getElementById('t').textContent=Q.length;
-Q.forEach(([q,c,w,e])=>{
-  const d=document.createElement('div');d.className='q';
-  const h=document.createElement('h2');h.textContent=q;d.appendChild(h);
-  const ex=document.createElement('div');ex.className='ex';
-  const btns=[];
-  shuf([c,...w]).forEach(t=>{
-    const b=document.createElement('button');b.className='o';b.textContent=t;
-    b.onclick=()=>{
-      btns.forEach(x=>{x.disabled=true;if(x.textContent===c)x.classList.add('ok')});
-      const hit=t===c;if(!hit)b.classList.add('no');
-      ex.textContent=(hit?'✓ Correct. ':'✗ Not quite. Answer: '+c+'. ')+e;ex.style.display='block';
-      done++;if(hit)right++;
-      document.getElementById('s').textContent=right+' / '+done;
-    };
-    btns.push(b);d.appendChild(b);
-  });
-  d.appendChild(ex);box.appendChild(d);
-});
+const order=Q.map(([q,c,w])=>shuf([c,...w]));
+const ans=Q.map(()=>null);let cur=0;
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const lab=i=>Q[i][0].split('. ')[0];
+function pick(t){if(ans[cur]!==null)return;ans[cur]=t;render()}
+function go(i){cur=Math.max(0,Math.min(N-1,i));render()}
+function render(){
+  const [q,c,,e]=Q[cur],a=ans[cur],card=$('card');card.replaceChildren();
+  card.append(el('span','chip','Question '+lab(cur)),el('h2','',q.slice(q.indexOf('. ')+2)));
+  order[cur].forEach((t,k)=>{
+    const b=el('button','o');b.append(el('b','','ABCDE'[k]),el('span','',t));
+    if(a!==null){b.disabled=true;if(t===c)b.classList.add('ok');else if(t===a)b.classList.add('no')}
+    b.onclick=()=>pick(t);card.append(b)});
+  if(a!==null)card.append(el('div','ex '+(a===c?'g':'r'),(a===c?'\u2713 Correct. ':'\u2717 Not quite. Answer: '+c+'. ')+e));
+  const d=ans.filter(x=>x!==null).length,r=ans.filter((x,i)=>x===Q[i][1]).length;
+  $('bar').style.width=d/N*100+'%';$('sd').textContent=d+'/'+N;$('sr').textContent=r;
+  $('sp').textContent=d?Math.round(r/d*100)+'%':'\u2013';
+  $('pos').textContent=(cur+1)+' of '+N;$('prev').disabled=cur===0;$('next').disabled=cur===N-1;
+  const g=$('grid');g.replaceChildren();
+  Q.forEach((_,i)=>{const b=el('button',ans[i]===null?'':ans[i]===Q[i][1]?'ok':'no',lab(i));
+    if(i===cur)b.classList.add('cur');b.onclick=()=>go(i);g.append(b)});
+  $('fin').replaceChildren();
+  if(d===N)$('fin').append(el('div','fin','Finished! You scored '+r+' / '+N+' ('+Math.round(r/N*100)+'%). Click any number to review.'));
+}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='Enter')go(cur+1);
+  else if(e.key==='ArrowLeft')go(cur-1);
+  else if('12345'.includes(e.key)&&e.key.length===1){const t=order[cur][+e.key-1];if(t!==undefined)pick(t)}});
+render();
 </script></body></html>
