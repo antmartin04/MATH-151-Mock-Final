@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATH 151 Final Review</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--card:#f4f5f7;--bd:#d0d4da;--ok:#1e7a3c;--okb:#e2f5e8;--no:#b3261e;--nob:#fbe6e4;--ac:#3b5bdb}
+@media(prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#ececf0;--card:#202227;--bd:#3a3d45;--ok:#6fd48e;--okb:#16301f;--no:#ff8a80;--nob:#3a1b19;--ac:#8fa4ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;z-index:2}
+h1{font-size:18px;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.reset{background:none;border:1px solid var(--bd);border-radius:8px;padding:4px 10px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
+.q h2{font-size:16px;margin:0 0 10px}
+.o{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin:6px 0}
+.o:hover:not(:disabled){border-color:var(--ac)}
+.o.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:600}
+.o.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.o:disabled{cursor:default;color:inherit}.o.ok:disabled{color:var(--ok)}.o.no:disabled{color:var(--no)}
+.ex{display:none;margin-top:8px;font-size:15px}
+</style></head><body><main>
+<header><h1>MATH 151 Final Review</h1><div><span id="s">0 / 0</span> of <span id="t"></span> <button class="reset" onclick="location.reload()">Reset</button></div></header>
+<div id="qs"></div></main>
+<script>
+// [question, correct, [4 wrong], explanation]
+const Q=[
+["1. Compute tan(arcsin(2/3)).","2/√5",["2/3","√5/3","3/√5","√5/2"],"Opposite = 2, hypotenuse = 3, so adjacent = √5 and tan = 2/√5."],
+["2a. lim x→2⁻ (x−1)/(x²(x+2))","1/16",["1/4","1/8","−1/16","0"],"Direct substitution: (2−1)/(4·4) = 1/16."],
+["2b. lim x→−3 (x²−x−12)/(x+3)","−7",["7","−1","0","Does not exist"],"Factor: (x−4)(x+3)/(x+3) = x−4 → −7."],
+["2c. lim x→−4⁻ |x+4|/(x+4)","−1",["1","0","∞","Does not exist"],"For x < −4, |x+4| = −(x+4), so the ratio is −1."],
+["2e. lim t→0 (√(2−t) − √2)/t","−1/(2√2)",["1/(2√2)","−1/2","0","−2√2"],"This is the derivative of √(2−t) at 0: −1/(2√(2−t)) = −1/(2√2)."],
+["3. f(x)=2/(x−3). Find lim h→0 [f(2+h)−f(2)]/h.","−2",["2","−1","−4","0"],"It's f′(2). f′(x) = −2/(x−3)², so f′(2) = −2."],
+["5. g(x)=x²−c² for x<4, cx+20 for x≥4. Which c makes g continuous?","c = −2",["c = 2","c = −4","c = 4","c = 0"],"16−c² = 4c+20 → c²+4c+4 = 0 → (c+2)² = 0 → c = −2."],
+["6. Where is f(x) = x³ (x≤0); ln(x²+1) (0<x<1); x−1 (x≥1) not differentiable?","x = 1 only",["x = 0 only","x = 0 and x = 1","Nowhere","x = −1"],"At 0 both pieces give 0 with slope 0, so it's smooth. At 1, ln 2 ≠ 0, so f is discontinuous there."],
+["7d. lim x→−∞ (3x⁷+5x³−3)/(6x³−7x+8)","∞",["−∞","1/2","0","7/6"],"Behaves like (1/2)x⁴, which → +∞ (even power)."],
+["7f. lim x→−∞ √(x²+4x)/(4x+1)","−1/4",["1/4","−1","1/2","0"],"Divide by x; since x<0, √x² = −x, giving −1/4."],
+["7h. lim x→−∞ (5e³ˣ − e⁻³ˣ)/(e³ˣ + 3e⁻³ˣ)","−1/3",["5","−5","1/3","0"],"As x→−∞, e³ˣ→0, so the ratio ≈ −e⁻³ˣ/(3e⁻³ˣ) = −1/3."],
+["7i. lim x→∞ [ln(3x²) − ln(6x⁴−3x+1)]","−∞",["0","ln(1/2)","∞","−ln 2"],"Combine: ln(3x²/(6x⁴…)) → ln(0⁺) = −∞."],
+["8. Asymptotes of f(x) = (2−x)(3x+1)/(x²−4)","VA: x = −2; HA: y = −3",["VA: x = ±2; HA: y = −3","VA: x = −2; HA: y = 3","VA: x = 2; HA: y = −3","VA: x = −2; no HA"],"(2−x) cancels with (x−2) → hole at x=2. Left: −(3x+1)/(x+2): VA x=−2, HA y=−3."],
+["9a. d/dx [x³(4x⁵+5)⁸]","3x²(4x⁵+5)⁸ + 160x⁷(4x⁵+5)⁷",["3x²(4x⁵+5)⁸","3x²(4x⁵+5)⁸ + 8x³(4x⁵+5)⁷","160x⁷(4x⁵+5)⁷","3x²·8(4x⁵+5)⁷·20x⁴"],"Product rule; the chain rule gives 8(4x⁵+5)⁷·20x⁴, times x³ = 160x⁷(4x⁵+5)⁷."],
+["9c. d/dx ln(x e⁻ˣ)","1/x − 1",["1/x − x","1/(x e⁻ˣ)","1/x + 1","−1"],"ln(xe⁻ˣ) = ln x − x first, then differentiate."],
+["10. Find f⁽²⁰²¹⁾(x) for f(x) = 3 sin(3x).","3²⁰²² cos(3x)",["−3²⁰²² cos(3x)","3²⁰²¹ cos(3x)","3²⁰²² sin(3x)","−3²⁰²¹ sin(3x)"],"Derivatives cycle every 4: cos, −sin, −cos, sin (each ×3). 2021 ≡ 1 (mod 4) → +cos, with factor 3·3²⁰²¹ = 3²⁰²²."],
+["11. h(x)=√(3+2f(x)), f(5)=3, f′(5)=4. Find h′(5).","4/3",["2/3","4/9","8/3","1/3"],"h′ = f′/√(3+2f) = 4/√9 = 4/3."],
+["12. Slope of tangent to f(x)=sec(2x) at x=π/6.","4√3",["2√3","4","2","8√3"],"f′ = 2 sec(2x)tan(2x) = 2·2·√3 = 4√3 at x=π/6."],
+["15a. A culture starts at 1000 bacteria and triples after half an hour. Population after t hours?","1000·3²ᵗ",["1000·3^(t/2)","1000·e²ᵗ","1000·3ᵗ","3000t"],"Tripling every 0.5 h means 3 raised to (t/0.5) = 3²ᵗ."],
+["16. Sides 5 m and 4 m, angle θ increasing at π/15 rad/s. Rate of area increase at θ=π/6?","√3π/3 m²/s",["π/3 m²/s","√3π/6 m²/s","2π/3 m²/s","√3π/15 m²/s"],"A = 10 sin θ, so dA/dt = 10 cos θ·θ′ = 10(√3/2)(π/15) = √3π/3."],
+["17. 10-ft ladder, base slides out at 3 ft/s. How fast does the top fall when the base is 6 ft out?","−9/4 ft/s",["−4/9 ft/s","9/4 ft/s","−3/4 ft/s","−15/4 ft/s"],"x²+y²=100, y=8. x x′ + y y′ = 0 → 18 + 8y′ = 0 → y′ = −9/4."],
+["18. Linear approximation of (1.99)⁶.","62.08",["63.92","64","62.4","61.92"],"f=x⁶ at 2: 64 + 192(−0.01) = 62.08."],
+["19. Tangent line of f at a=3 is y=−3x+11. Linear approximation of g=(f)² at a=3?","L(x) = 4 − 12(x−3)",["4 − 3(x−3)","4 + 12(x−3)","2 − 12(x−3)","2 − 3(x−3)"],"f(3)=2, f′(3)=−3. g(3)=4, g′(3)=2f f′ = −12."],
+["20. f(x)=4−x² on [1,2]. Find c from the Mean Value Theorem.","3/2",["1","2","1/2","−3/2"],"Average slope = (0−3)/1 = −3. f′(c) = −2c = −3 → c = 3/2."],
+["22a. lim x→0 (sin x − x)/x³","−1/6",["1/6","0","−1/3","1"],"L'Hôpital three times (or Taylor sin x = x − x³/6 + …) gives −1/6."],
+["22b. lim x→0⁺ x ln x","0",["−∞","1","−1","∞"],"Rewrite as ln x/(1/x); L'Hôpital gives −x → 0."],
+["22d. lim x→∞ x^(3/x)","1",["e","0","∞","3"],"x^(3/x) = e^(3 ln x / x), and ln x / x → 0, so the limit is e⁰ = 1."],
+["23. Absolute extrema of f(x)=10+4x−x² on [0,5].","Min 5, Max 14",["Min 10, Max 14","Min 5, Max 10","Min 0, Max 14","Min 5, Max 15"],"f′=0 at x=2. f(0)=10, f(2)=14, f(5)=5."],
+["24. Inflection points of f(x) = 1 + 4x² − x⁴.","x = ±√(2/3)",["x = ±√2","x = 0","x = ±√2/3","x = ±2/3"],"f″ = 8 − 12x² changes sign at x² = 2/3."],
+["25. Largest-area rectangle with base on the x-axis and top vertices on y = 8 − x².","Width ≈ 3.27 (4√6/3), height 16/3",["Width 4, height 4","Width ≈ 1.63, height 16/3","Width ≈ 3.27, height 8/3","Width 2, height 4"],"Width 2x, height 8−x²: A = 16x − 2x³. A′=0 → x = √(8/3); height = 8 − 8/3 = 16/3."],
+["26. Open-top box, volume 36 ft³, length = 2 × width. Dimensions minimizing material (w × l × h)?","3 × 6 × 2",["2 × 4 × 4.5","6 × 12 × 0.5","4 × 8 × 9/8","1 × 2 × 18"],"h = 18/w². Surface S = 2w² + 108/w. S′ = 0 → w³ = 27 → w=3, l=6, h=2."],
+["27. Estimate the area under f(x)=x²+1 on [1,7] with 3 rectangles, left endpoints.","76",["172","118","148","38"],"Δx=2, left endpoints 1,3,5: (2+10+26)·2 = 76."],
+["29. g(x)=∫₀ˣ f(t)dt with the given graph. Find g(0), g(3), g(6), g(10).","0, 9, 6, 12",["0, 9, 6, 8","0, 9, 12, 12","0, 6, 6, 12","0, 9, 3, 12"],"Signed areas: 0–3 triangle = 9; 3–6 adds −1 and −2 → 6; 6–8 adds 2 → 8; 8–10 rectangle adds 4 → 12."],
+["30. Derivative of g(x) = ∫ from x³ to sin x of (cos t / t) dt.","cos(sin x)cos x / sin x − 3x² cos(x³) / x³",["cos(sin x) / sin x","cos(sin x)cos x / sin x + 3x² cos(x³) / x³","cos x / sin x − cos(x³)/x³","cos(sin x)cos x / sin x − cos(x³)/x³"],"FTC with the chain rule on both limits: upper limit minus lower limit, each times its derivative."],
+["31b. f″ = 8x³+5, f(1)=0, f′(1)=8. Find f(x).","2x⁵/5 + 5x²/2 + x − 39/10",["2x⁵/5 + 5x²/2 + x + 39/10","2x⁵/5 + 5x²/2 + x − 3","2x⁵ + 5x²/2 + x − 39/10","2x⁵/5 + 5x²/2 − 39/10"],"f′ = 2x⁴+5x+C, f′(1)=8 → C=1. f = 2x⁵/5+5x²/2+x+D, f(1)=0 → D = −39/10."],
+["32c. ∫ x/√(4x²−5) dx","¼√(4x²−5) + C",["½√(4x²−5) + C","⅛√(4x²−5) + C","√(4x²−5) + C","1/(4√(4x²−5)) + C"],"u = 4x²−5, du = 8x dx → (1/8)∫u^(−1/2)du = (1/8)(2√u) = ¼√u."],
+["33e. ∫₀¹ x⁴(1+2x⁵)⁵ dx","182/15",["728/15","91/15","182/5","1/6"],"u = 1+2x⁵, du = 10x⁴dx → (1/10)∫₁³u⁵du = (1/10)(728/6) = 182/15."],
+["33f. ∫₁⁴ e^(1/x)/x² dx","e − e^(1/4)",["e^(1/4) − e","e⁴ − e","e − e⁴","ln 4"],"u = 1/x, du = −dx/x²: ∫ from 1/4 to 1 of eᵘ du = e − e^(1/4)."],
+["34. v(t)=t²−t−6 on 1≤t≤4. Displacement and distance traveled?","Displacement −9/2 m, distance 61/6 m",["Displacement −9/2 m, distance 9/2 m","Displacement −9/2 m, distance 22/3 m","Displacement 9/2 m, distance 61/6 m","Displacement −32/3 m, distance 61/6 m"],"∫₁⁴v dt = −9/2. v<0 on [1,3] (−22/3) and v>0 on [3,4] (17/6): distance = 22/3 + 17/6 = 61/6."],
+["37. A vector of length 10 in the direction of a = ⟨3, −4⟩.","⟨6, −8⟩",["⟨−6, 8⟩","⟨30, −40⟩","⟨3/5, −4/5⟩","⟨10, −10⟩"],"|a| = 5, so scale a by 10/5 = 2."],
+["38. F₁: 10 lb at 135°; F₂: 12 lb at 30°. Resultant force vector?","⟨6√3 − 5√2, 6 + 5√2⟩ ≈ ⟨3.32, 13.07⟩",["⟨6√3 + 5√2, 6 − 5√2⟩","⟨5√2 − 6√3, 6 + 5√2⟩","⟨6√3 − 5√2, 6 − 5√2⟩","⟨6 − 5√2, 6√3 + 5√2⟩"],"F₁ = ⟨−5√2, 5√2⟩, F₂ = ⟨6√3, 6⟩. Add components."],
+["40. F=⟨−3,4⟩ N moves an object from (0,2) to (−3,3) m. Work done?","13 J",["7 J","5 J","−5 J","17 J"],"d = ⟨−3,1⟩. W = F·d = 9 + 4 = 13."],
+["41. Angle between a=⟨6,0⟩ and b=⟨5,3⟩.","arccos(5/√34)",["arccos(5/6)","arccos(3/5)","arcsin(5/√34)","arccos(30/34)"],"cos θ = a·b/(|a||b|) = 30/(6√34) = 5/√34."],
+["42. Vector projection of ⟨4,8⟩ onto ⟨2,1⟩.","⟨32/5, 16/5⟩",["⟨16/5, 32/5⟩","⟨16, 8⟩","⟨16/√5, 8/√5⟩","⟨8, 4⟩"],"(a·b/|b|²)b = (16/5)⟨2,1⟩ = ⟨32/5, 16/5⟩."],
+["43. x=1−t³, y=t²−3t+1. Tangent line at (−7, −1).","y = −x/12 − 19/12",["y = −x/2 − 19/12","y = −12x − 85","y = x/12 − 19/12","y = −x/12 + 19/12"],"x=−7 → t=2. dy/dx = (2t−3)/(−3t²) = −1/12. Then y+1 = −(1/12)(x+7)."],
+["44. x=t³−3t², y=t³−3t. Where is the tangent vertical / horizontal?","Vertical: (0,0), (−4,2); horizontal: (−2,−2), (−4,2)",["Vertical: (−2,−2), (−4,2); horizontal: (0,0), (−4,2)","Vertical: (0,0), (−4,2); horizontal: (−2,2), (−4,2)","Vertical: (0,0) only; horizontal: (−2,−2) only","Vertical: (0,0), (−2,−2); horizontal: (−4,2) only"],"dx/dt = 3t(t−2)=0 at t=0,2 → (0,0), (−4,2). dy/dt = 3(t−1)(t+1)=0 at t=±1 → (−2,−2), (−4,2)."]
+];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let right=0,done=0;
+const box=document.getElementById('qs');
+document.getElementById('t').textContent=Q.length;
+Q.forEach(([q,c,w,e])=>{
+  const d=document.createElement('div');d.className='q';
+  const h=document.createElement('h2');h.textContent=q;d.appendChild(h);
+  const ex=document.createElement('div');ex.className='ex';
+  const btns=[];
+  shuf([c,...w]).forEach(t=>{
+    const b=document.createElement('button');b.className='o';b.textContent=t;
+    b.onclick=()=>{
+      btns.forEach(x=>{x.disabled=true;if(x.textContent===c)x.classList.add('ok')});
+      const hit=t===c;if(!hit)b.classList.add('no');
+      ex.textContent=(hit?'✓ Correct. ':'✗ Not quite. Answer: '+c+'. ')+e;ex.style.display='block';
+      done++;if(hit)right++;
+      document.getElementById('s').textContent=right+' / '+done;
+    };
+    btns.push(b);d.appendChild(b);
+  });
+  d.appendChild(ex);box.appendChild(d);
+});
+</script></body></html>
