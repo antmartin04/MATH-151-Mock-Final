@@ -42,7 +42,12 @@ aside h3{margin:0 0 10px;font-size:15px}
 .grid .cur{outline:2.5px solid var(--ac);outline-offset:1px}
 .fin{margin-top:12px;padding:10px;border-radius:10px;background:var(--acb);font-size:14px;text-align:center}
 .rs{width:100%;margin-top:12px;font-size:14px}
-</style></head><body>
+.o .katex{font-size:1.08em}.card h2 .katex{font-size:1.12em}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head><body>
 <div class="app"><section>
 <h1>MATH 151 Final Review</h1>
 <div class="bar"><i id="bar"></i></div>
@@ -53,56 +58,56 @@ aside h3{margin:0 0 10px;font-size:15px}
 <div class="st"><div><b id="sd">0</b>answered</div><div><b id="sr">0</b>correct</div><div><b id="sp">&ndash;</b>accuracy</div></div>
 <div class="grid" id="grid"></div><div id="fin"></div>
 <button class="rs" onclick="location.reload()">Reset quiz</button></aside></div>
+<script type="text/plain" id="d">
+1. Compute $\tan(\arcsin\frac23)$. ||| $\frac{2}{\sqrt5}$ ||| $\frac23$ ||| $\frac{\sqrt5}{3}$ ||| $\frac{3}{\sqrt5}$ ||| $\frac{\sqrt5}{2}$ ||| Opposite $=2$, hypotenuse $=3$, so adjacent $=\sqrt5$ and $\tan=\frac{2}{\sqrt5}$.
+2a. $\lim_{x\to2^-}\frac{x-1}{x^2(x+2)}$ ||| $\frac1{16}$ ||| $\frac14$ ||| $\frac18$ ||| $-\frac1{16}$ ||| $0$ ||| Substitute: $\frac{2-1}{4\cdot4}=\frac1{16}$.
+2b. $\lim_{x\to-3}\frac{x^2-x-12}{x+3}$ ||| $-7$ ||| $7$ ||| $-1$ ||| $0$ ||| Does not exist ||| Factor: $\frac{(x-4)(x+3)}{x+3}=x-4\to-7$.
+2c. $\lim_{x\to-4^-}\frac{|x+4|}{x+4}$ ||| $-1$ ||| $1$ ||| $0$ ||| $\infty$ ||| Does not exist ||| For $x<-4$, $|x+4|=-(x+4)$, so the ratio is $-1$.
+2e. $\lim_{t\to0}\frac{\sqrt{2-t}-\sqrt2}{t}$ ||| $-\frac{1}{2\sqrt2}$ ||| $\frac1{2\sqrt2}$ ||| $-\frac12$ ||| $0$ ||| $-2\sqrt2$ ||| This is the derivative of $\sqrt{2-t}$ at $0$: $\frac{-1}{2\sqrt{2-t}}=-\frac1{2\sqrt2}$.
+3. $f(x)=\frac{2}{x-3}$. Find $\lim_{h\to0}\frac{f(2+h)-f(2)}{h}$. ||| $-2$ ||| $2$ ||| $-1$ ||| $-4$ ||| $0$ ||| It's $f'(2)$. Since $f'(x)=\frac{-2}{(x-3)^2}$, $f'(2)=-2$.
+5. $g(x)=x^2-c^2$ for $x<4$, $cx+20$ for $x\ge4$. Which $c$ makes $g$ continuous? ||| $c=-2$ ||| $c=2$ ||| $c=-4$ ||| $c=4$ ||| $c=0$ ||| $16-c^2=4c+20\Rightarrow c^2+4c+4=0\Rightarrow c=-2$.
+6. Where is $f$ not differentiable? $f=x^3$ ($x\le0$), $\ln(x^2+1)$ ($0<x<1$), $x-1$ ($x\ge1$) ||| $x=1$ only ||| $x=0$ only ||| $x=0$ and $x=1$ ||| Nowhere ||| $x=-1$ ||| At $0$ both pieces have value $0$ and slope $0$, so it's smooth. At $1$, $\ln2\ne0$, so $f$ is discontinuous.
+7d. $\lim_{x\to-\infty}\frac{3x^7+5x^3-3}{6x^3-7x+8}$ ||| $\infty$ ||| $-\infty$ ||| $\frac12$ ||| $0$ ||| $\frac76$ ||| Behaves like $\frac12x^4$, which $\to+\infty$ (even power).
+7f. $\lim_{x\to-\infty}\frac{\sqrt{x^2+4x}}{4x+1}$ ||| $-\frac14$ ||| $\frac14$ ||| $-1$ ||| $\frac12$ ||| $0$ ||| Divide by $x$; since $x<0$, $\sqrt{x^2}=-x$, giving $-\frac14$.
+7h. $\lim_{x\to-\infty}\frac{5e^{3x}-e^{-3x}}{e^{3x}+3e^{-3x}}$ ||| $-\frac13$ ||| $5$ ||| $-5$ ||| $\frac13$ ||| $0$ ||| As $x\to-\infty$, $e^{3x}\to0$, so the ratio $\approx\frac{-e^{-3x}}{3e^{-3x}}=-\frac13$.
+7i. $\lim_{x\to\infty}\left[\ln(3x^2)-\ln(6x^4-3x+1)\right]$ ||| $-\infty$ ||| $0$ ||| $\ln\frac12$ ||| $\infty$ ||| $-\ln2$ ||| Combine: $\ln\frac{3x^2}{6x^4-3x+1}\to\ln(0^+)=-\infty$.
+8. Asymptotes of $f(x)=\frac{(2-x)(3x+1)}{x^2-4}$ ||| VA: $x=-2$; HA: $y=-3$ ||| VA: $x=\pm2$; HA: $y=-3$ ||| VA: $x=-2$; HA: $y=3$ ||| VA: $x=2$; HA: $y=-3$ ||| VA: $x=-2$; no HA ||| $(2-x)$ cancels $(x-2)$, leaving a hole at $x=2$. Then $f=-\frac{3x+1}{x+2}$: VA $x=-2$, HA $y=-3$.
+9a. $\frac{d}{dx}\left[x^3(4x^5+5)^8\right]$ ||| $3x^2(4x^5+5)^8+160x^7(4x^5+5)^7$ ||| $3x^2(4x^5+5)^8$ ||| $3x^2(4x^5+5)^8+8x^3(4x^5+5)^7$ ||| $160x^7(4x^5+5)^7$ ||| $3x^2\cdot8(4x^5+5)^7\cdot20x^4$ ||| Product rule. The chain rule gives $8(4x^5+5)^7\cdot20x^4$, and times $x^3$ that is $160x^7(4x^5+5)^7$.
+9c. $\frac{d}{dx}\ln(xe^{-x})$ ||| $\frac1x-1$ ||| $\frac1x-x$ ||| $\frac{1}{xe^{-x}}$ ||| $\frac1x+1$ ||| $-1$ ||| Simplify first: $\ln(xe^{-x})=\ln x-x$.
+10. Find $f^{(2021)}(x)$ for $f(x)=3\sin(3x)$. ||| $3^{2022}\cos(3x)$ ||| $-3^{2022}\cos(3x)$ ||| $3^{2021}\cos(3x)$ ||| $3^{2022}\sin(3x)$ ||| $-3^{2021}\sin(3x)$ ||| Derivatives cycle every 4: $\cos,-\sin,-\cos,\sin$ (each $\times3$). $2021\equiv1\pmod4$ gives $+\cos$, with factor $3\cdot3^{2021}=3^{2022}$.
+11. $h(x)=\sqrt{3+2f(x)}$, $f(5)=3$, $f'(5)=4$. Find $h'(5)$. ||| $\frac43$ ||| $\frac23$ ||| $\frac49$ ||| $\frac83$ ||| $\frac13$ ||| $h'=\frac{f'}{\sqrt{3+2f}}=\frac{4}{\sqrt9}=\frac43$.
+12. Slope of the tangent to $f(x)=\sec(2x)$ at $x=\frac\pi6$. ||| $4\sqrt3$ ||| $2\sqrt3$ ||| $4$ ||| $2$ ||| $8\sqrt3$ ||| $f'=2\sec(2x)\tan(2x)=2\cdot2\cdot\sqrt3$ at $x=\frac\pi6$.
+15a. A culture starts at 1000 bacteria and triples after half an hour. Population after $t$ hours? ||| $1000\cdot3^{2t}$ ||| $1000\cdot3^{t/2}$ ||| $1000e^{2t}$ ||| $1000\cdot3^t$ ||| $3000t$ ||| Tripling every $0.5$ h means $3^{t/0.5}=3^{2t}$.
+16. Sides $5$ m and $4$ m, angle $\theta$ increasing at $\frac\pi{15}$ rad/s. How fast is the area increasing at $\theta=\frac\pi6$? ||| $\frac{\sqrt3\pi}{3}\ \text{m}^2/\text{s}$ ||| $\frac\pi3\ \text{m}^2/\text{s}$ ||| $\frac{\sqrt3\pi}{6}\ \text{m}^2/\text{s}$ ||| $\frac{2\pi}{3}\ \text{m}^2/\text{s}$ ||| $\frac{\sqrt3\pi}{15}\ \text{m}^2/\text{s}$ ||| $A=10\sin\theta$, so $\frac{dA}{dt}=10\cos\theta\cdot\theta'=10\cdot\frac{\sqrt3}{2}\cdot\frac\pi{15}=\frac{\sqrt3\pi}{3}$.
+17. A 10-ft ladder's base slides out at 3 ft/s. How fast does the top fall when the base is 6 ft from the wall? ||| $-\frac94$ ft/s ||| $-\frac49$ ft/s ||| $\frac94$ ft/s ||| $-\frac34$ ft/s ||| $-\frac{15}{4}$ ft/s ||| $x^2+y^2=100$ gives $y=8$. Then $xx'+yy'=0\Rightarrow18+8y'=0\Rightarrow y'=-\frac94$.
+18. Linear approximation of $(1.99)^6$. ||| $62.08$ ||| $63.92$ ||| $64$ ||| $62.4$ ||| $61.92$ ||| $f=x^6$ at $2$: $64+192(-0.01)=62.08$.
+19. The tangent line of $f$ at $a=3$ is $y=-3x+11$. Linear approximation of $g=f^2$ at $a=3$? ||| $4-12(x-3)$ ||| $4-3(x-3)$ ||| $4+12(x-3)$ ||| $2-12(x-3)$ ||| $2-3(x-3)$ ||| $f(3)=2$, $f'(3)=-3$. So $g(3)=4$ and $g'(3)=2ff'=-12$.
+20. $f(x)=4-x^2$ on $[1,2]$. Find $c$ from the Mean Value Theorem. ||| $\frac32$ ||| $1$ ||| $2$ ||| $\frac12$ ||| $-\frac32$ ||| Average slope $=\frac{0-3}{1}=-3$. $f'(c)=-2c=-3\Rightarrow c=\frac32$.
+22a. $\lim_{x\to0}\frac{\sin x-x}{x^3}$ ||| $-\frac16$ ||| $\frac16$ ||| $0$ ||| $-\frac13$ ||| $1$ ||| Use $\sin x=x-\frac{x^3}{6}+\cdots$ (or L'Hôpital three times).
+22b. $\lim_{x\to0^+}x\ln x$ ||| $0$ ||| $-\infty$ ||| $1$ ||| $-1$ ||| $\infty$ ||| Rewrite as $\frac{\ln x}{1/x}$; L'Hôpital gives $-x\to0$.
+22d. $\lim_{x\to\infty}x^{3/x}$ ||| $1$ ||| $e$ ||| $0$ ||| $\infty$ ||| $3$ ||| $x^{3/x}=e^{3\ln x/x}$ and $\frac{\ln x}{x}\to0$, so the limit is $e^0=1$.
+23. Absolute extrema of $f(x)=10+4x-x^2$ on $[0,5]$. ||| Min $5$, max $14$ ||| Min $10$, max $14$ ||| Min $5$, max $10$ ||| Min $0$, max $14$ ||| Min $5$, max $15$ ||| $f'=0$ at $x=2$. $f(0)=10$, $f(2)=14$, $f(5)=5$.
+24. Inflection points of $f(x)=1+4x^2-x^4$. ||| $x=\pm\sqrt{2/3}$ ||| $x=\pm\sqrt2$ ||| $x=0$ ||| $x=\pm\frac{\sqrt2}{3}$ ||| $x=\pm\frac23$ ||| $f''=8-12x^2$ changes sign at $x^2=\frac23$.
+25. Largest-area rectangle with base on the $x$-axis and top vertices on $y=8-x^2$. ||| Width $\frac{4\sqrt6}{3}\approx3.27$, height $\frac{16}{3}$ ||| Width $4$, height $4$ ||| Width $\approx1.63$, height $\frac{16}3$ ||| Width $\approx3.27$, height $\frac83$ ||| Width $2$, height $4$ ||| Width $2x$, height $8-x^2$: $A=16x-2x^3$. $A'=0\Rightarrow x=\sqrt{8/3}$, and height $=8-\frac83=\frac{16}{3}$.
+26. Open-top box, volume $36\ \text{ft}^3$, length $=2\times$ width. Which dimensions (width $\times$ length $\times$ height) minimize material? ||| $3\times6\times2$ ||| $2\times4\times4.5$ ||| $6\times12\times0.5$ ||| $4\times8\times\frac98$ ||| $1\times2\times18$ ||| $h=\frac{18}{w^2}$, so material $S=2w^2+\frac{108}{w}$. $S'=0\Rightarrow w^3=27$, giving $w=3$, $l=6$, $h=2$.
+27. Estimate the area under $f(x)=x^2+1$ on $[1,7]$ with 3 rectangles, left endpoints. ||| $76$ ||| $172$ ||| $118$ ||| $148$ ||| $38$ ||| $\Delta x=2$, left endpoints $1,3,5$: $(2+10+26)\cdot2=76$.
+29. $g(x)=\int_0^xf(t)\,dt$, where $f$ falls in a line from $6$ at $t=0$ to $-2$ at $t=4$, rises in a line to $2$ at $t=8$, then stays at $2$ (zeros at $t=3$ and $t=6$). Find $g(0),g(3),g(6),g(10)$. ||| $0,\ 9,\ 6,\ 12$ ||| $0,\ 9,\ 6,\ 8$ ||| $0,\ 9,\ 12,\ 12$ ||| $0,\ 6,\ 6,\ 12$ ||| $0,\ 9,\ 3,\ 12$ ||| Signed areas: $0$–$3$ triangle $=9$; $3$–$6$ adds $-1-2$, giving $6$; $6$–$8$ adds $2$; $8$–$10$ rectangle adds $4$, giving $12$.
+30. $g(x)=\int_{x^3}^{\sin x}\frac{\cos t}{t}\,dt$. Find $g'(x)$. ||| $\frac{\cos(\sin x)}{\sin x}\cos x-\frac{\cos(x^3)}{x^3}\cdot3x^2$ ||| $\frac{\cos(\sin x)}{\sin x}$ ||| $\frac{\cos(\sin x)}{\sin x}\cos x+\frac{\cos(x^3)}{x^3}\cdot3x^2$ ||| $\frac{\cos x}{\sin x}-\frac{\cos(x^3)}{x^3}$ ||| $\frac{\cos(\sin x)}{\sin x}\cos x-\frac{\cos(x^3)}{x^3}$ ||| FTC plus chain rule: upper-limit term minus lower-limit term, each times the derivative of its limit.
+31b. $f''=8x^3+5$, $f(1)=0$, $f'(1)=8$. Find $f(x)$. ||| $\frac25x^5+\frac52x^2+x-\frac{39}{10}$ ||| $\frac25x^5+\frac52x^2+x+\frac{39}{10}$ ||| $\frac25x^5+\frac52x^2+x-3$ ||| $2x^5+\frac52x^2+x-\frac{39}{10}$ ||| $\frac25x^5+\frac52x^2-\frac{39}{10}$ ||| $f'=2x^4+5x+C$ and $f'(1)=8\Rightarrow C=1$. Then $f=\frac25x^5+\frac52x^2+x+D$, and $f(1)=0\Rightarrow D=-\frac{39}{10}$.
+32c. $\displaystyle\int\frac{x}{\sqrt{4x^2-5}}\,dx$ ||| $\frac14\sqrt{4x^2-5}+C$ ||| $\frac12\sqrt{4x^2-5}+C$ ||| $\frac18\sqrt{4x^2-5}+C$ ||| $\sqrt{4x^2-5}+C$ ||| $\frac{1}{4\sqrt{4x^2-5}}+C$ ||| $u=4x^2-5$, $du=8x\,dx$: $\frac18\int u^{-1/2}du=\frac18\cdot2\sqrt u=\frac14\sqrt u$.
+33e. $\displaystyle\int_0^1x^4(1+2x^5)^5\,dx$ ||| $\frac{182}{15}$ ||| $\frac{728}{15}$ ||| $\frac{91}{15}$ ||| $\frac{182}{5}$ ||| $\frac16$ ||| $u=1+2x^5$, $du=10x^4dx$: $\frac1{10}\int_1^3u^5du=\frac1{10}\cdot\frac{728}{6}=\frac{182}{15}$.
+33f. $\displaystyle\int_1^4\frac{e^{1/x}}{x^2}\,dx$ ||| $e-e^{1/4}$ ||| $e^{1/4}-e$ ||| $e^4-e$ ||| $e-e^4$ ||| $\ln4$ ||| $u=\frac1x$, $du=-\frac{dx}{x^2}$: $\int_{1/4}^{1}e^u\,du=e-e^{1/4}$.
+34. $v(t)=t^2-t-6$ m/s on $1\le t\le4$. Find the displacement and distance traveled. ||| Displacement $-\frac92$ m, distance $\frac{61}{6}$ m ||| Displacement $-\frac92$ m, distance $\frac92$ m ||| Displacement $-\frac92$ m, distance $\frac{22}{3}$ m ||| Displacement $\frac92$ m, distance $\frac{61}{6}$ m ||| Displacement $-\frac{32}{3}$ m, distance $\frac{61}{6}$ m ||| $\int_1^4v\,dt=-\frac92$. $v<0$ on $[1,3]$ (area $\frac{22}{3}$) and $v>0$ on $[3,4]$ (area $\frac{17}{6}$), so distance $=\frac{22}3+\frac{17}6=\frac{61}6$.
+37. A vector of length $10$ in the direction of $\mathbf a=\langle3,-4\rangle$. ||| $\langle6,-8\rangle$ ||| $\langle-6,8\rangle$ ||| $\langle30,-40\rangle$ ||| $\langle\frac35,-\frac45\rangle$ ||| $\langle10,-10\rangle$ ||| $|\mathbf a|=5$, so scale $\mathbf a$ by $\frac{10}{5}=2$.
+38. $\mathbf F_1$: 10 lb at $135^\circ$; $\mathbf F_2$: 12 lb at $30^\circ$. Find the resultant force vector. ||| $\langle6\sqrt3-5\sqrt2,\ 6+5\sqrt2\rangle\approx\langle3.32,\,13.07\rangle$ ||| $\langle6\sqrt3+5\sqrt2,\ 6-5\sqrt2\rangle$ ||| $\langle5\sqrt2-6\sqrt3,\ 6+5\sqrt2\rangle$ ||| $\langle6\sqrt3-5\sqrt2,\ 6-5\sqrt2\rangle$ ||| $\langle6-5\sqrt2,\ 6\sqrt3+5\sqrt2\rangle$ ||| $\mathbf F_1=\langle-5\sqrt2,\,5\sqrt2\rangle$ and $\mathbf F_2=\langle6\sqrt3,\,6\rangle$. Add components.
+40. $\mathbf F=\langle-3,4\rangle$ N moves an object from $(0,2)$ to $(-3,3)$ m. How much work is done? ||| $13$ J ||| $7$ J ||| $5$ J ||| $-5$ J ||| $17$ J ||| $\mathbf d=\langle-3,1\rangle$, so $W=\mathbf F\cdot\mathbf d=9+4=13$.
+41. Angle between $\mathbf a=\langle6,0\rangle$ and $\mathbf b=\langle5,3\rangle$. ||| $\arccos\frac{5}{\sqrt{34}}$ ||| $\arccos\frac56$ ||| $\arccos\frac35$ ||| $\arcsin\frac5{\sqrt{34}}$ ||| $\arccos\frac{30}{34}$ ||| $\cos\theta=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|}=\frac{30}{6\sqrt{34}}=\frac{5}{\sqrt{34}}$.
+42. Vector projection of $\langle4,8\rangle$ onto $\langle2,1\rangle$. ||| $\langle\frac{32}5,\frac{16}5\rangle$ ||| $\langle\frac{16}5,\frac{32}5\rangle$ ||| $\langle16,8\rangle$ ||| $\langle\frac{16}{\sqrt5},\frac8{\sqrt5}\rangle$ ||| $\langle8,4\rangle$ ||| $\frac{\mathbf a\cdot\mathbf b}{|\mathbf b|^2}\mathbf b=\frac{16}5\langle2,1\rangle=\langle\frac{32}5,\frac{16}5\rangle$.
+43. $x=1-t^3$, $y=t^2-3t+1$. Find the tangent line at $(-7,-1)$. ||| $y=-\frac{x}{12}-\frac{19}{12}$ ||| $y=-\frac x2-\frac{19}{12}$ ||| $y=-12x-85$ ||| $y=\frac{x}{12}-\frac{19}{12}$ ||| $y=-\frac{x}{12}+\frac{19}{12}$ ||| $x=-7\Rightarrow t=2$. $\frac{dy}{dx}=\frac{2t-3}{-3t^2}=-\frac1{12}$, so $y+1=-\frac1{12}(x+7)$.
+44. $x=t^3-3t^2$, $y=t^3-3t$. Where is the tangent vertical or horizontal? ||| Vertical: $(0,0),(-4,2)$; horizontal: $(-2,-2),(-4,2)$ ||| Vertical: $(-2,-2),(-4,2)$; horizontal: $(0,0),(-4,2)$ ||| Vertical: $(0,0),(-4,2)$; horizontal: $(-2,2),(-4,2)$ ||| Vertical: $(0,0)$ only; horizontal: $(-2,-2)$ only ||| Vertical: $(0,0),(-2,-2)$; horizontal: $(-4,2)$ only ||| $\frac{dx}{dt}=3t(t-2)=0$ at $t=0,2$: points $(0,0),(-4,2)$. $\frac{dy}{dt}=3(t-1)(t+1)=0$ at $t=\pm1$: points $(-2,-2),(-4,2)$.
+</script>
 <script>
-// [question, correct, [4 wrong], explanation]
-const Q=[
-["1. Compute tan(arcsin(2/3)).","2/√5",["2/3","√5/3","3/√5","√5/2"],"Opposite = 2, hypotenuse = 3, so adjacent = √5 and tan = 2/√5."],
-["2a. lim x→2⁻ (x−1)/(x²(x+2))","1/16",["1/4","1/8","−1/16","0"],"Direct substitution: (2−1)/(4·4) = 1/16."],
-["2b. lim x→−3 (x²−x−12)/(x+3)","−7",["7","−1","0","Does not exist"],"Factor: (x−4)(x+3)/(x+3) = x−4 → −7."],
-["2c. lim x→−4⁻ |x+4|/(x+4)","−1",["1","0","∞","Does not exist"],"For x < −4, |x+4| = −(x+4), so the ratio is −1."],
-["2e. lim t→0 (√(2−t) − √2)/t","−1/(2√2)",["1/(2√2)","−1/2","0","−2√2"],"This is the derivative of √(2−t) at 0: −1/(2√(2−t)) = −1/(2√2)."],
-["3. f(x)=2/(x−3). Find lim h→0 [f(2+h)−f(2)]/h.","−2",["2","−1","−4","0"],"It's f′(2). f′(x) = −2/(x−3)², so f′(2) = −2."],
-["5. g(x)=x²−c² for x<4, cx+20 for x≥4. Which c makes g continuous?","c = −2",["c = 2","c = −4","c = 4","c = 0"],"16−c² = 4c+20 → c²+4c+4 = 0 → (c+2)² = 0 → c = −2."],
-["6. Where is f(x) = x³ (x≤0); ln(x²+1) (0<x<1); x−1 (x≥1) not differentiable?","x = 1 only",["x = 0 only","x = 0 and x = 1","Nowhere","x = −1"],"At 0 both pieces give 0 with slope 0, so it's smooth. At 1, ln 2 ≠ 0, so f is discontinuous there."],
-["7d. lim x→−∞ (3x⁷+5x³−3)/(6x³−7x+8)","∞",["−∞","1/2","0","7/6"],"Behaves like (1/2)x⁴, which → +∞ (even power)."],
-["7f. lim x→−∞ √(x²+4x)/(4x+1)","−1/4",["1/4","−1","1/2","0"],"Divide by x; since x<0, √x² = −x, giving −1/4."],
-["7h. lim x→−∞ (5e³ˣ − e⁻³ˣ)/(e³ˣ + 3e⁻³ˣ)","−1/3",["5","−5","1/3","0"],"As x→−∞, e³ˣ→0, so the ratio ≈ −e⁻³ˣ/(3e⁻³ˣ) = −1/3."],
-["7i. lim x→∞ [ln(3x²) − ln(6x⁴−3x+1)]","−∞",["0","ln(1/2)","∞","−ln 2"],"Combine: ln(3x²/(6x⁴…)) → ln(0⁺) = −∞."],
-["8. Asymptotes of f(x) = (2−x)(3x+1)/(x²−4)","VA: x = −2; HA: y = −3",["VA: x = ±2; HA: y = −3","VA: x = −2; HA: y = 3","VA: x = 2; HA: y = −3","VA: x = −2; no HA"],"(2−x) cancels with (x−2) → hole at x=2. Left: −(3x+1)/(x+2): VA x=−2, HA y=−3."],
-["9a. d/dx [x³(4x⁵+5)⁸]","3x²(4x⁵+5)⁸ + 160x⁷(4x⁵+5)⁷",["3x²(4x⁵+5)⁸","3x²(4x⁵+5)⁸ + 8x³(4x⁵+5)⁷","160x⁷(4x⁵+5)⁷","3x²·8(4x⁵+5)⁷·20x⁴"],"Product rule; the chain rule gives 8(4x⁵+5)⁷·20x⁴, times x³ = 160x⁷(4x⁵+5)⁷."],
-["9c. d/dx ln(x e⁻ˣ)","1/x − 1",["1/x − x","1/(x e⁻ˣ)","1/x + 1","−1"],"ln(xe⁻ˣ) = ln x − x first, then differentiate."],
-["10. Find f⁽²⁰²¹⁾(x) for f(x) = 3 sin(3x).","3²⁰²² cos(3x)",["−3²⁰²² cos(3x)","3²⁰²¹ cos(3x)","3²⁰²² sin(3x)","−3²⁰²¹ sin(3x)"],"Derivatives cycle every 4: cos, −sin, −cos, sin (each ×3). 2021 ≡ 1 (mod 4) → +cos, with factor 3·3²⁰²¹ = 3²⁰²²."],
-["11. h(x)=√(3+2f(x)), f(5)=3, f′(5)=4. Find h′(5).","4/3",["2/3","4/9","8/3","1/3"],"h′ = f′/√(3+2f) = 4/√9 = 4/3."],
-["12. Slope of tangent to f(x)=sec(2x) at x=π/6.","4√3",["2√3","4","2","8√3"],"f′ = 2 sec(2x)tan(2x) = 2·2·√3 = 4√3 at x=π/6."],
-["15a. A culture starts at 1000 bacteria and triples after half an hour. Population after t hours?","1000·3²ᵗ",["1000·3^(t/2)","1000·e²ᵗ","1000·3ᵗ","3000t"],"Tripling every 0.5 h means 3 raised to (t/0.5) = 3²ᵗ."],
-["16. Sides 5 m and 4 m, angle θ increasing at π/15 rad/s. Rate of area increase at θ=π/6?","√3π/3 m²/s",["π/3 m²/s","√3π/6 m²/s","2π/3 m²/s","√3π/15 m²/s"],"A = 10 sin θ, so dA/dt = 10 cos θ·θ′ = 10(√3/2)(π/15) = √3π/3."],
-["17. 10-ft ladder, base slides out at 3 ft/s. How fast does the top fall when the base is 6 ft out?","−9/4 ft/s",["−4/9 ft/s","9/4 ft/s","−3/4 ft/s","−15/4 ft/s"],"x²+y²=100, y=8. x x′ + y y′ = 0 → 18 + 8y′ = 0 → y′ = −9/4."],
-["18. Linear approximation of (1.99)⁶.","62.08",["63.92","64","62.4","61.92"],"f=x⁶ at 2: 64 + 192(−0.01) = 62.08."],
-["19. Tangent line of f at a=3 is y=−3x+11. Linear approximation of g=(f)² at a=3?","L(x) = 4 − 12(x−3)",["4 − 3(x−3)","4 + 12(x−3)","2 − 12(x−3)","2 − 3(x−3)"],"f(3)=2, f′(3)=−3. g(3)=4, g′(3)=2f f′ = −12."],
-["20. f(x)=4−x² on [1,2]. Find c from the Mean Value Theorem.","3/2",["1","2","1/2","−3/2"],"Average slope = (0−3)/1 = −3. f′(c) = −2c = −3 → c = 3/2."],
-["22a. lim x→0 (sin x − x)/x³","−1/6",["1/6","0","−1/3","1"],"L'Hôpital three times (or Taylor sin x = x − x³/6 + …) gives −1/6."],
-["22b. lim x→0⁺ x ln x","0",["−∞","1","−1","∞"],"Rewrite as ln x/(1/x); L'Hôpital gives −x → 0."],
-["22d. lim x→∞ x^(3/x)","1",["e","0","∞","3"],"x^(3/x) = e^(3 ln x / x), and ln x / x → 0, so the limit is e⁰ = 1."],
-["23. Absolute extrema of f(x)=10+4x−x² on [0,5].","Min 5, Max 14",["Min 10, Max 14","Min 5, Max 10","Min 0, Max 14","Min 5, Max 15"],"f′=0 at x=2. f(0)=10, f(2)=14, f(5)=5."],
-["24. Inflection points of f(x) = 1 + 4x² − x⁴.","x = ±√(2/3)",["x = ±√2","x = 0","x = ±√2/3","x = ±2/3"],"f″ = 8 − 12x² changes sign at x² = 2/3."],
-["25. Largest-area rectangle with base on the x-axis and top vertices on y = 8 − x².","Width ≈ 3.27 (4√6/3), height 16/3",["Width 4, height 4","Width ≈ 1.63, height 16/3","Width ≈ 3.27, height 8/3","Width 2, height 4"],"Width 2x, height 8−x²: A = 16x − 2x³. A′=0 → x = √(8/3); height = 8 − 8/3 = 16/3."],
-["26. Open-top box, volume 36 ft³, length = 2 × width. Dimensions minimizing material (w × l × h)?","3 × 6 × 2",["2 × 4 × 4.5","6 × 12 × 0.5","4 × 8 × 9/8","1 × 2 × 18"],"h = 18/w². Surface S = 2w² + 108/w. S′ = 0 → w³ = 27 → w=3, l=6, h=2."],
-["27. Estimate the area under f(x)=x²+1 on [1,7] with 3 rectangles, left endpoints.","76",["172","118","148","38"],"Δx=2, left endpoints 1,3,5: (2+10+26)·2 = 76."],
-["29. g(x)=∫₀ˣ f(t)dt with the given graph. Find g(0), g(3), g(6), g(10).","0, 9, 6, 12",["0, 9, 6, 8","0, 9, 12, 12","0, 6, 6, 12","0, 9, 3, 12"],"Signed areas: 0–3 triangle = 9; 3–6 adds −1 and −2 → 6; 6–8 adds 2 → 8; 8–10 rectangle adds 4 → 12."],
-["30. Derivative of g(x) = ∫ from x³ to sin x of (cos t / t) dt.","cos(sin x)cos x / sin x − 3x² cos(x³) / x³",["cos(sin x) / sin x","cos(sin x)cos x / sin x + 3x² cos(x³) / x³","cos x / sin x − cos(x³)/x³","cos(sin x)cos x / sin x − cos(x³)/x³"],"FTC with the chain rule on both limits: upper limit minus lower limit, each times its derivative."],
-["31b. f″ = 8x³+5, f(1)=0, f′(1)=8. Find f(x).","2x⁵/5 + 5x²/2 + x − 39/10",["2x⁵/5 + 5x²/2 + x + 39/10","2x⁵/5 + 5x²/2 + x − 3","2x⁵ + 5x²/2 + x − 39/10","2x⁵/5 + 5x²/2 − 39/10"],"f′ = 2x⁴+5x+C, f′(1)=8 → C=1. f = 2x⁵/5+5x²/2+x+D, f(1)=0 → D = −39/10."],
-["32c. ∫ x/√(4x²−5) dx","¼√(4x²−5) + C",["½√(4x²−5) + C","⅛√(4x²−5) + C","√(4x²−5) + C","1/(4√(4x²−5)) + C"],"u = 4x²−5, du = 8x dx → (1/8)∫u^(−1/2)du = (1/8)(2√u) = ¼√u."],
-["33e. ∫₀¹ x⁴(1+2x⁵)⁵ dx","182/15",["728/15","91/15","182/5","1/6"],"u = 1+2x⁵, du = 10x⁴dx → (1/10)∫₁³u⁵du = (1/10)(728/6) = 182/15."],
-["33f. ∫₁⁴ e^(1/x)/x² dx","e − e^(1/4)",["e^(1/4) − e","e⁴ − e","e − e⁴","ln 4"],"u = 1/x, du = −dx/x²: ∫ from 1/4 to 1 of eᵘ du = e − e^(1/4)."],
-["34. v(t)=t²−t−6 on 1≤t≤4. Displacement and distance traveled?","Displacement −9/2 m, distance 61/6 m",["Displacement −9/2 m, distance 9/2 m","Displacement −9/2 m, distance 22/3 m","Displacement 9/2 m, distance 61/6 m","Displacement −32/3 m, distance 61/6 m"],"∫₁⁴v dt = −9/2. v<0 on [1,3] (−22/3) and v>0 on [3,4] (17/6): distance = 22/3 + 17/6 = 61/6."],
-["37. A vector of length 10 in the direction of a = ⟨3, −4⟩.","⟨6, −8⟩",["⟨−6, 8⟩","⟨30, −40⟩","⟨3/5, −4/5⟩","⟨10, −10⟩"],"|a| = 5, so scale a by 10/5 = 2."],
-["38. F₁: 10 lb at 135°; F₂: 12 lb at 30°. Resultant force vector?","⟨6√3 − 5√2, 6 + 5√2⟩ ≈ ⟨3.32, 13.07⟩",["⟨6√3 + 5√2, 6 − 5√2⟩","⟨5√2 − 6√3, 6 + 5√2⟩","⟨6√3 − 5√2, 6 − 5√2⟩","⟨6 − 5√2, 6√3 + 5√2⟩"],"F₁ = ⟨−5√2, 5√2⟩, F₂ = ⟨6√3, 6⟩. Add components."],
-["40. F=⟨−3,4⟩ N moves an object from (0,2) to (−3,3) m. Work done?","13 J",["7 J","5 J","−5 J","17 J"],"d = ⟨−3,1⟩. W = F·d = 9 + 4 = 13."],
-["41. Angle between a=⟨6,0⟩ and b=⟨5,3⟩.","arccos(5/√34)",["arccos(5/6)","arccos(3/5)","arcsin(5/√34)","arccos(30/34)"],"cos θ = a·b/(|a||b|) = 30/(6√34) = 5/√34."],
-["42. Vector projection of ⟨4,8⟩ onto ⟨2,1⟩.","⟨32/5, 16/5⟩",["⟨16/5, 32/5⟩","⟨16, 8⟩","⟨16/√5, 8/√5⟩","⟨8, 4⟩"],"(a·b/|b|²)b = (16/5)⟨2,1⟩ = ⟨32/5, 16/5⟩."],
-["43. x=1−t³, y=t²−3t+1. Tangent line at (−7, −1).","y = −x/12 − 19/12",["y = −x/2 − 19/12","y = −12x − 85","y = x/12 − 19/12","y = −x/12 + 19/12"],"x=−7 → t=2. dy/dx = (2t−3)/(−3t²) = −1/12. Then y+1 = −(1/12)(x+7)."],
-["44. x=t³−3t², y=t³−3t. Where is the tangent vertical / horizontal?","Vertical: (0,0), (−4,2); horizontal: (−2,−2), (−4,2)",["Vertical: (−2,−2), (−4,2); horizontal: (0,0), (−4,2)","Vertical: (0,0), (−4,2); horizontal: (−2,2), (−4,2)","Vertical: (0,0) only; horizontal: (−2,−2) only","Vertical: (0,0), (−2,−2); horizontal: (−4,2) only"],"dx/dt = 3t(t−2)=0 at t=0,2 → (0,0), (−4,2). dy/dt = 3(t−1)(t+1)=0 at t=±1 → (−2,−2), (−4,2)."]
-];
+const Q=document.getElementById('d').textContent.trim().split('\n').map(l=>{const p=l.split(' ||| ');return[p[0],p[1],p.slice(2,6),p[6]]});
 const N=Q.length;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const order=Q.map(([q,c,w])=>shuf([c,...w]));
@@ -120,6 +125,7 @@ function render(){
     if(a!==null){b.disabled=true;if(t===c)b.classList.add('ok');else if(t===a)b.classList.add('no')}
     b.onclick=()=>pick(t);card.append(b)});
   if(a!==null)card.append(el('div','ex '+(a===c?'g':'r'),(a===c?'\u2713 Correct. ':'\u2717 Not quite. Answer: '+c+'. ')+e));
+  if(window.renderMathInElement)renderMathInElement(card,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
   const d=ans.filter(x=>x!==null).length,r=ans.filter((x,i)=>x===Q[i][1]).length;
   $('bar').style.width=d/N*100+'%';$('sd').textContent=d+'/'+N;$('sr').textContent=r;
   $('sp').textContent=d?Math.round(r/d*100)+'%':'\u2013';
